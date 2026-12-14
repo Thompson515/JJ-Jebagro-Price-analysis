@@ -1,37 +1,41 @@
-# JJ-Jebagro Price analysis
+# Jebagro | Project Footprint
 
-Jebagro’s research on Chinese glyphosate 95% technical material (TC) tracks supplier offers, estimates how raw-material prices affect cost, and tests forecasts against the offers procurement collected. Prices are in USD per kilogram FOB unless a table specifies another basis.
+**Glyphosate 95% TC · China procurement research · 草甘膦原药采购研究**
 
-## Historical cost validation
+This guide connects each procurement question to its method, source files and deliverables. Start with the report to understand the method, the workbook to follow a calculation or the chart to compare periods.
 
-The December 2026 validation tests a six-input glycine-route cost estimate, two-input procurement rules and two historical baselines. All 17 matched OilChem dates fell within 1,000 CNY/t of the six-input estimate. A separate project costing exceeded the estimate by 1,695 CNY/t. Actual plant accounts remain the missing test for supplier cost and margin.
+[Read the report · 验证报告](validation/historical-validation-summary.pdf)  /  [Open the Excel model · 计算工作簿](validation/historical-validation.xlsx)  /  [View the chart · 历史曲线](validation/historical-cost-and-offers.pdf)
 
-[English validation report](validation/historical-validation-summary.pdf) · [Editable Excel model](validation/historical-validation.xlsx) · [Historical chart](validation/historical-cost-and-offers.pdf) · [Data, methodology and reproduction instructions](validation/README.md)
+## Research map · 研究路径与交付物
 
-## Reports
+| Procurement question | Method · 方法 | Outputs · 产出 |
+|---|---|---|
+| **01 · Scope** — What product are we comparing? | Specify the technical grade, manufacturing route and unit of measure. 固定产品规格、生产路线和计量单位。 | [Initial assumptions](https://github.com/Thompson515/JJ-Jebagro-Price-analysis/blob/181eb40f2d2c8ea1fa743fe236e4917b237bd29d/docs/archive/v0/README.md) · [Research brief](reports/procurement-research-brief.html) · [Pilot](reports/procurement-forecasting-pilot.pdf) |
+| **02 · Evidence** — Which sources are comparable? | Record publication dates, region, grade and delivery terms. 按地区、规格、交货条件及发布日期核验可比性。 | [Source register](validation/data/sources.csv) · [Coverage and gaps](validation/data/coverage-and-gaps.csv) |
+| **03 · Cost model** — How do inputs affect production cost? | Multiply unit consumption by input prices and document the calibration. 用工程单耗乘原料单价，单列校准项。 | [Methodology](validation/README.md) · [Calculation code](validation/validate.py) |
+| **04 · Validation** — Does the model hold up across dates? | Compare models on common dates and check evidence available at the time. 同日比较各模型，区分历史复算和实时可用性。 | [Scorecard](validation/scorecard.csv) · [Validation workbook](validation/historical-validation.xlsx) |
+| **05 · Net cost and FOB** — Which costs still need evidence? | Separate recovery credits from incremental delivery costs. 分开核对副产品抵扣、包装、内运、港杂与税费。 | [Net-cost method](validation/net_validation.py) · [Plant evidence template](validation/data/plant-cost-evidence.csv) · [FOB calculation](validation/factory_cost.py) |
+| **06 · Quote review** — What changed between offers? | Match terms and suppliers, then separate input changes from FX effects. 统一询价条件，分别计算原料和汇率影响。 | [September–October review](reports/september-october-2026-quote-review.pdf) · [Comparison workbook](workbooks/september-october-2026-quote-bridge.xlsx) |
+| **07 · Market review** — How do monthly and quarterly moves differ? | Compare observation windows and check changes in output and orders. 对照月度拐点、季度均值和同期供需证据。 | [Quarterly report](https://github.com/Thompson515/JJ-Jebagro-Price-analysis/blob/181eb40f2d2c8ea1fa743fe236e4917b237bd29d/reports/glyphosate-2026Q1-vs-2025Q4-public-EN.pdf) · [中文复盘](https://github.com/Thompson515/JJ-Jebagro-Price-analysis/blob/181eb40f2d2c8ea1fa743fe236e4917b237bd29d/reports/quarterly-zh.md) · [Market balance](reports/glyphosate-public-market-balance.pdf) |
+| **08 · Forecast review** — What could a buyer have known? | Freeze the information cutoff and compare with the prior offer. 按当时可用信息复盘，和沿用上次报价的做法比较。 | [Research workbook](workbooks/cost-and-quote-research.xlsx) · [November review](reports/november-2026-forecast-vs-quotes.pdf) · [December review](reports/december-2026-week-one-estimate.pdf) |
 
-| Report | What it covers |
-| --- | --- |
-| [December 2026 public market balance review](reports/glyphosate-public-market-balance.pdf) | Public domestic price, port FOB and industry cost observations through early December. |
-| [September–October 2026 FOB quote review](reports/september-october-2026-quote-review.pdf) | The company median rose from $3.895 to $4.370/kg. Page 3 reconstructs what buyers could see on 30 September. Pages 5–6 show the arithmetic and the eight underlying offers. |
-| [November 2026 forecast versus the recorded offer](reports/november-2026-forecast-vs-quotes.pdf) | The $4.131/kg forecast and the $4.10 offer recorded on 23 November. The offer covered 75.6 tonnes, and its price denominator is unconfirmed. The report identifies the differences from the model's 18-tonne target. |
-| [December 2026 first-week estimate](reports/december-2026-week-one-estimate.pdf) | The model estimated $4.166/kg for 1–6 December. A 3 December public port reference was $3.878/kg. A matched company offer for the week was unavailable. |
-| [Procurement research brief](reports/procurement-research-brief.html) | The engineering basis, historical quote coverage, forecast errors, charts and source links. Download the HTML file and open it in a browser to view the formatted brief. |
-| [Procurement forecasting pilot](reports/procurement-forecasting-pilot.pdf) | The 26 November 2026 discussion draft outlining a possible forecasting and procurement evaluation programme. |
+## How to read the workbooks · 工作簿阅读顺序
 
-## Excel workbooks
+- **Validation workbook** — Follow a date from **Results → Cost model → Observations**. Use **Net benchmarks** for recovery assumptions and **Offers to FOB** for delivery terms.
+- **Research workbook** — Start with **Procurement Conclusions**. Use **Quote Audit** for inclusion rules, **Monthly Review** for aggregation, and **Month-End Forecast** and **Scores** for forecast evaluation.
+- **Comparison workbook** — Start with **Quote Bridge**, inspect **Public Input Prices**, then check **As of 30 Sep** and **Alternative Benchmarks** for sensitivity to date and source.
 
-| Workbook | Where to start |
-| --- | --- |
-| [Cost and quote research](workbooks/cost-and-quote-research.xlsx) | Start with **Procurement Conclusions**. **Quote Audit** lists 282 product-matched supplier offers and the inclusion decision for each. **Market Observations** lists 876 price and FX observations. **Month-End Forecast** and **Scores** show the historical estimates and errors. |
-| [September–October 2026 quote bridge](workbooks/september-october-2026-quote-bridge.xlsx) | Start with **Quote Bridge**. **Company Quotes** ties the result to individual suppliers. **Public Input Prices** gives the source, date and terms for each market input. **As of 30 Sep** contains the information available at the September cutoff. **Alternative Benchmarks** tests how the result changes with the price series. |
+**阅读提示**　生产成本、市场参考价、供应商报价和实际成交价各有用途。核算成本时先统一计量和回收口径，比较报价时再核对装运港、包装、账期与交期。判断实际利润仍需工厂账务和成交凭证。
 
-## How the September–October comparison works
+## Reproduce the analysis · 如何复算
 
-The main sample uses 18-tonne offers for 95% TC in palletised 600 kg bags. Each supplier receives one vote: take that supplier’s monthly median, then the median across suppliers. September had two eligible offers from two suppliers. October had six from five. Fuhua appears in Jebagro’s own quote records on 2 September, 8 October and 27 October.
+From the repository root, run these Python 3 scripts to regenerate the result tables. See the [validation guide](validation/README.md) for data definitions and exclusions.
 
-For each covered material, multiply the October-minus-September price change in CNY/t by the fixed V1 tonnes of input per tonne of product. Divide by October CNY per USD and by 1,000 to obtain USD/kg. The FX line values the same September basket at both months’ exchange rates.
+```sh
+cd validation
+python3 validate.py
+python3 net_validation.py
+python3 factory_cost.py
+```
 
-The ten covered input prices and FX account for **$0.0663/kg (14.0%)** of the **$0.4750/kg** increase. The remaining **$0.4087/kg** is unassigned. Attributing that balance would require additional evidence on plant costs, commercial terms and pricing decisions.
-
-The company snapshot ends on 23 November 2026. An offer records an asking price. The strict historical sample uses the per-kilogram unit backfill documented in the workbook. Cutoff reconstructions assume procurement received each quote on its quoted date. Research and source dates are given in the individual reports.
+Use [validation](validation/) on the default branch for the current analysis. The original assumptions and quarterly review link to archived snapshots. Download the HTML brief to view it in a browser. Research files are dated snapshots.
