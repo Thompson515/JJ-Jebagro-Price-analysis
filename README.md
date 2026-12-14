@@ -2,6 +2,33 @@
 
 Jebagro’s research on Chinese glyphosate 95% technical material (TC) tracks supplier offers, estimates how raw-material prices affect cost, and tests forecasts against the offers procurement collected. Prices are in USD per kilogram FOB unless a table specifies another basis.
 
+## Jebagro价格分析 · 2026-12-14
+
+**从这里继续。** 先读[中文决策与实测记录](docs/decisions-zh.md)，再按 [Codex 验证任务](docs/validation-prompt.md)做历史验证。本轮优先核算草甘膦 95% 原药的成本中枢与误差。旧版买入、等待和预测规则只作历史资料。
+
+| 目录 | 内容 |
+| --- | --- |
+| 项目交接 | [AGENTS.md](AGENTS.md) · [历史验证提示词](docs/validation-prompt.md) · [中文研究决策](docs/decisions-zh.md) |
+| 初始方案 | [V0 原文](docs/archive/v0/README.md) · [HTML](docs/archive/v0/index.html) · [公式优化任务书](docs/archive/Jebagro_Glyphosate_Formula_Research_Brief.md) |
+| 季度复盘 | [2025 Q4 至 2026 Q1 中文公开摘要](reports/quarterly-zh.md) · [Public market review in English](reports/glyphosate-2026Q1-vs-2025Q4-public-EN.pdf) · [16 期旬报与汇率](data/quarterly.json) |
+| 供需研究 | [市场供需公开报告](reports/glyphosate-public-market-balance.pdf) · [报价归因研究](reports/company/glyphosate-market-balance-and-quote-attribution.pdf) |
+| 9–10 月复盘 | [四页历史稿](reports/company/Jebagro_Glyphosate_95TC_FOB_Quote_Review_Sep-Oct_2026.pdf) · [六页版本](reports/september-october-2026-quote-review.pdf) |
+| 可复算材料 | [成本观测值](data/cost-snapshots.csv) · [模型与季度复算](scripts/replay.py) · [历史样本核对](scripts/quotes.py) |
+
+### Reproduce the examples
+
+Run these commands in the repository root with Python 3.9 or later. Only the second script requires openpyxl.
+
+```sh
+python3 scripts/replay.py
+python3 -m pip install openpyxl
+python3 scripts/quotes.py
+```
+
+The first script reproduces six dated cost examples and the quarterly price breakdown. The second reads the existing **Quote Audit** sheet, matches suppliers and separates the supplier mix effect. To reconcile IDs and observation hashes against a local snapshot, pass its path as the last argument to `scripts/quotes.py`. The snapshot and its copy contain the same observations. Use only one.
+
+This branch contains a historical handoff. The full multi-product dashboard, the two seven-page company quarterlies and the five-page Chinese public PDF are outside this branch. The public quarterly summary uses national market data. The existing Excel workbooks and earlier company analyses are listed below. No live connection to Google Sheets or automatic sync is configured.
+
 ## Reports
 
 | Report | What it covers |

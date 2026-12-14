@@ -1,0 +1,216 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Glyphosate Cost Model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Design plan — a lab-bench agronomic memo: warm paper, botanical-green accent, mono for the numbers */
+  :root{
+    --bg:#F7F8F4; --surface:#FFFFFF; --fg:#1E2621; --muted:#5C675F; --faint:#89948B;
+    --line:#E2E7E0; --accent:#2E6B4F; --accent-soft:#E6EFE9; --accent-ink:#1C4A35;
+    --warn:#A96A2B; --warn-soft:#F5E9D9; --warn-ink:#7A4A1C;
+    --serif:'Fraunces',Georgia,'Times New Roman',serif;
+    --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#141815; --surface:#1B211C; --fg:#E7ECE8; --muted:#A7B2A9; --faint:#6E7A71;
+      --line:#2A312B; --accent:#6FB98E; --accent-soft:#21342A; --accent-ink:#9FD0B1;
+      --warn:#D9A15C; --warn-soft:#372B1C; --warn-ink:#E4B578;
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#141815; --surface:#1B211C; --fg:#E7ECE8; --muted:#A7B2A9; --faint:#6E7A71;
+    --line:#2A312B; --accent:#6FB98E; --accent-soft:#21342A; --accent-ink:#9FD0B1;
+    --warn:#D9A15C; --warn-soft:#372B1C; --warn-ink:#E4B578;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--bg); color:var(--fg); font-family:var(--sans); line-height:1.6; font-size:16px;
+       padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); margin:0}
+  .wrap{max-width:820px; margin-inline:auto; padding-block:56px 80px; display:flex; flex-direction:column; gap:48px}
+
+  .masthead{display:flex; flex-direction:column; gap:14px; border-bottom:1px solid var(--line); padding-bottom:40px}
+  .eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:500}
+  h1{font-family:var(--serif); font-weight:600; font-size:clamp(34px,6vw,52px); line-height:1.04; margin:0; letter-spacing:-.01em; text-wrap:balance}
+  .lede{font-size:18px; color:var(--muted); max-width:34em; margin:0; text-wrap:balance}
+  .meta{display:flex; gap:8px; flex-wrap:wrap; margin-top:6px}
+  .badge{font-family:var(--mono); font-size:12px; padding:4px 10px; border-radius:999px; border:1px solid var(--accent); color:var(--accent); background:var(--accent-soft)}
+  .badge--ghost{border-color:var(--line); color:var(--muted); background:transparent}
+
+  section{display:flex; flex-direction:column; gap:14px}
+  h2{font-family:var(--serif); font-weight:600; font-size:24px; margin:0; letter-spacing:-.01em; text-wrap:balance}
+  h3{font-family:var(--sans); font-weight:600; font-size:15px; margin:0}
+  p{margin:0; max-width:62ch; color:var(--fg)}
+  p.muted{color:var(--muted)}
+  ul{margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; max-width:62ch}
+  li::marker{color:var(--accent)}
+
+  .formula{font-family:var(--mono); font-size:15px; background:var(--accent-soft); border:1px solid var(--line);
+           border-left:3px solid var(--accent); border-radius:8px; padding:16px 18px; color:var(--fg);
+           overflow-x:auto; line-height:1.7; white-space:nowrap}
+  .formula .c{color:var(--accent-ink)}
+
+  .table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:var(--surface)}
+  table{border-collapse:collapse; width:100%; font-size:15px; min-width:420px}
+  th,td{text-align:left; padding:11px 16px; border-bottom:1px solid var(--line); vertical-align:top}
+  th{font-family:var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:500}
+  td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; color:var(--accent-ink)}
+  tr:last-child td{border-bottom:none}
+  td small{color:var(--faint); font-family:var(--sans); font-size:12.5px; display:block; margin-top:2px}
+
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:18px 18px 16px; display:flex; flex-direction:column; gap:8px}
+  .card .k{font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); font-weight:500}
+  .card p{margin:0}
+
+  .chip{display:inline-flex; align-items:center; gap:7px; font-family:var(--mono); font-size:12.5px; font-weight:500;
+        padding:3px 10px; border-radius:999px; white-space:nowrap}
+  .chip::before{content:""; width:7px; height:7px; border-radius:50%; background:currentColor}
+  .chip--buy{color:var(--accent-ink); background:var(--accent-soft)}
+  .chip--wait{color:var(--warn-ink); background:var(--warn-soft)}
+
+  .arch{display:flex; flex-direction:column; gap:10px; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:22px}
+  .arch-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .arch-node{font-family:var(--mono); font-size:13px; padding:8px 12px; border:1px solid var(--line); border-radius:8px; background:var(--bg); white-space:nowrap}
+  .arch-node--key{border-color:var(--accent); color:var(--accent-ink); background:var(--accent-soft)}
+  .arch-node--result{border-color:var(--accent); color:var(--accent-ink); background:var(--accent-soft); font-weight:500}
+  .arch-arrow{color:var(--faint); font-family:var(--mono); font-size:15px}
+  .arch-join{align-self:center; color:var(--faint); font-family:var(--mono); font-size:15px; line-height:1; margin:-2px 0}
+
+  ol.roadmap{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px}
+  ol.roadmap li{display:flex; gap:14px; align-items:baseline}
+  .road-num{font-family:var(--mono); font-size:13px; color:var(--accent-ink); background:var(--accent-soft);
+            border:1px solid var(--line); border-radius:7px; padding:2px 8px; flex-shrink:0; font-variant-numeric:tabular-nums}
+
+  .note{border-left:3px solid var(--line); padding-left:16px; display:flex; flex-direction:column; gap:8px; max-width:62ch}
+  .note p{color:var(--muted)}
+
+  footer{border-top:1px solid var(--line); padding-top:18px; font-family:var(--mono); font-size:12.5px; color:var(--faint)}
+</style>
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="eyebrow">Sourcing intelligence · methodology</div>
+    <h1>Glyphosate Cost Model</h1>
+    <p class="lede">A transparent, cost-based framework to explain glyphosate (95% TC) price movements and time procurement decisions.</p>
+    <div class="meta">
+      <span class="badge">Draft for review</span>
+      <span class="badge badge--ghost">Methodology only — no internal data</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>Why this exists</h2>
+    <p>We source glyphosate technical (95% TC) and other agrochemicals. Supplier offers arrive continuously, but without a reference for what the product <em>should</em> cost, it is hard to judge whether an offer is fair, above cost, or below cost — or which direction prices are heading next.</p>
+    <p>This project builds a <strong>theoretical cost line</strong> from raw-material prices and compares it to market offers, producing a <strong>margin band</strong> that acts as a procurement signal.</p>
+  </section>
+
+  <section>
+    <h2>The model: fixed-proportion cost pass-through</h2>
+    <p>Glyphosate is produced by fixed-proportion chemistry (glycine route, 甘氨酸法). Inputs cannot be substituted for one another, so the cost function is linear.</p>
+    <div class="formula">Theoretical cost = <span class="c">Σ ( 单耗<sub>i</sub> × raw price<sub>i</sub> )</span> + processing cost</div>
+    <p class="muted"><span class="c">单耗</span> (unit consumption) is the physical quantity of each raw material required per tonne of product — fixed by chemistry and process design.</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Input</th><th>单耗 (t/t, glycine route)</th></tr>
+        <tr><td>Glycine (甘氨酸)</td><td class="num">0.54 – 0.58</td></tr>
+        <tr><td>Yellow phosphorus (黄磷)</td><td class="num">0.28 – 0.36</td></tr>
+        <tr><td>Methanol (甲醇)</td><td class="num">1.06 – 1.32<small>total · 0.28 – 0.33 fresh</small></td></tr>
+        <tr><td>Paraformaldehyde (多聚甲醛)</td><td class="num">0.435 – 0.49</td></tr>
+        <tr><td>Liquid chlorine (液氯)</td><td class="num">0.95 – 1.17</td></tr>
+        <tr><td>Triethylamine (三乙胺, catalyst)</td><td class="num">0.01 – 0.023</td></tr>
+      </table>
+    </div>
+    <p class="muted">Values are from public EIA (环评) filings and industry research.</p>
+  </section>
+
+  <section>
+    <h2>Two lines and the margin band</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="k">Line 1 · Theoretical cost</span>
+        <p>Σ 单耗 × historical raw-material prices. Explains the past and establishes a cost floor.</p>
+      </div>
+      <div class="card">
+        <span class="k">Line 2 · Market price</span>
+        <p>Actual supplier offers (FOB/FCA) over time — what the market actually quotes.</p>
+      </div>
+    </div>
+    <p>The gap between the two lines is the margin:</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Condition</th><th>What it means</th><th>Action</th></tr>
+        <tr>
+          <td>Market ≈ or below cost</td>
+          <td>Producers at or below breakeven</td>
+          <td><span class="chip chip--buy">Buy now</span></td>
+        </tr>
+        <tr>
+          <td>Market well above cost</td>
+          <td>Healthy margin → capacity expands</td>
+          <td><span class="chip chip--wait">Wait</span></td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Architecture</h2>
+    <div class="arch">
+      <div class="arch-row">
+        <span class="arch-node">Raw-material price history</span>
+        <span class="arch-arrow">→</span>
+        <span class="arch-node arch-node--key">Cost engine (单耗)</span>
+        <span class="arch-arrow">→</span>
+        <span class="arch-node">Theoretical cost line</span>
+      </div>
+      <div class="arch-row">
+        <span class="arch-node">Market offer history</span>
+        <span class="arch-arrow">→</span>
+        <span class="arch-node">Market price line</span>
+      </div>
+      <div class="arch-join">↓</div>
+      <div class="arch-row">
+        <span class="arch-node arch-node--result">Margin band — procurement signal</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Data requirements</h2>
+    <ul>
+      <li><strong>Raw-material monthly price series</strong> (the critical input): yellow phosphorus, glycine, methanol, paraformaldehyde, liquid chlorine, triethylamine. Sources: 生意社, 百川盈孚, 卓创资讯.</li>
+      <li><strong>Product market offers</strong>: glyphosate 95% TC FOB/FCA quotes over time.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Roadmap</h2>
+    <ol class="roadmap">
+      <li><span class="road-num">0</span><span><strong>Data assembly.</strong> Collect raw-material monthly series; align market offers to a common calendar.</span></li>
+      <li><span class="road-num">1</span><span><strong>Cost engine.</strong> Deterministic theoretical cost line + margin band over history.</span></li>
+      <li><span class="road-num">2</span><span><strong>Verification.</strong> Constrained regression (cointegration) to quantify the processing/margin residual.</span></li>
+      <li><span class="road-num">3</span><span><strong>Forecast.</strong> Baseline (naive / EWMA) + fundamental overlay; optional qualitative LLM layer.</span></li>
+      <li><span class="road-num">4</span><span><strong>Dashboard.</strong> Interactive view of the two lines and the margin band.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Method notes / non-goals</h2>
+    <div class="note">
+      <p>This is a <strong>cost-pass-through model</strong> — not a cobweb simulation, not a black-box LLM forecaster.</p>
+      <p>Cost weights are <strong>engineering 单耗</strong>, not statistical weights fitted to price.</p>
+      <p>LLMs, if used, are limited to a qualitative overlay (news, policy, seasonality); they never produce the numeric forecast or estimate the weights.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Scope &amp; confidentiality</h2>
+    <p>This page contains methodology and public data only. Internal supplier-offer data and company-specific cost estimates stay out of it.</p>
+  </section>
+
+  <footer>Glyphosate Cost Model · methodology draft · 单耗 from public EIA filings and industry research</footer>
+</div>
