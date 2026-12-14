@@ -2,10 +2,17 @@
 
 Jebagro’s research on Chinese glyphosate 95% technical material (TC) tracks supplier offers, estimates how raw-material prices affect cost, and tests forecasts against the offers procurement collected. Prices are in USD per kilogram FOB unless a table specifies another basis.
 
+## Historical cost validation
+
+The December 2026 validation tests a six-input glycine-route cost estimate, two-input procurement rules and two historical baselines. All 17 matched OilChem dates fell within 1,000 CNY/t of the six-input estimate. A separate project costing exceeded the estimate by 1,695 CNY/t. Actual plant accounts remain the missing test for supplier cost and margin.
+
+[English validation report](validation/historical-validation-summary.pdf) · [Editable Excel model](validation/historical-validation.xlsx) · [Historical chart](validation/historical-cost-and-offers.pdf) · [Data, methodology and reproduction instructions](validation/README.md)
+
 ## Reports
 
 | Report | What it covers |
 | --- | --- |
+| [December 2026 public market balance review](reports/glyphosate-public-market-balance.pdf) | Public domestic price, port FOB and industry cost observations through early December. |
 | [September–October 2026 FOB quote review](reports/september-october-2026-quote-review.pdf) | The company median rose from $3.895 to $4.370/kg. Page 3 reconstructs what buyers could see on 30 September. Pages 5–6 show the arithmetic and the eight underlying offers. |
 | [November 2026 forecast versus the recorded offer](reports/november-2026-forecast-vs-quotes.pdf) | The $4.131/kg forecast and the $4.10 offer recorded on 23 November. The offer covered 75.6 tonnes, and its price denominator is unconfirmed. The report identifies the differences from the model's 18-tonne target. |
 | [December 2026 first-week estimate](reports/december-2026-week-one-estimate.pdf) | The model estimated $4.166/kg for 1–6 December. A 3 December public port reference was $3.878/kg. A matched company offer for the week was unavailable. |

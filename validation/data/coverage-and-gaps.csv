@@ -1,0 +1,11 @@
+Date / scope,Source ID,Evidence,Value,Interpretation
+2020-01,Y20,Market study,16348,Five materials and quoted total. No triethylamine or complete auxiliary basis. Published net range 18000–18500. Predates the anchor.
+2021,Y21,Industry annual average,29635,Annual average only. Missing matched annual input baskets.
+2020–2022,Issuer,Manufacturer annual unit costs,,The issuer compares Wynca and Xingfa and attributes part of their difference to own glycine and phosphorus. Annual unit costs and stock effects cannot identify weekly plant cost.
+2023-09-12,OUT,External production estimate,27956,Exhibit 48 uses its own material intensities and includes energy plus manufacturing. Score independently.
+2024-12-27,B24,Baiinfo industry average via Guosen,24106.3,"Producer mix, recovery and comparable raw prices not established."
+2023-04-27,M23 / L23,Conflicting glycine level,,5 May and 12 May releases have 11000 vs 10500/t for the same date. Retain both in the evidence notes.
+2026-12-13,Git,Latest repository change,,Six-page public-only market study. Pre-credit Nov/Dec costs 31087/30509; national spot 27000/26000; port FOB 4.173/3.878 USD/kg. This reuses OilChem and adds no independent cost target.
+2020,Issuer,Annual unit cost chart reading,,"Approximate annual chart readings (CNY/t), Wynca 18–20k, Xingfa 16–18k. Issuer filing PDF page 38, printed p. 37. Visually read bands, unscored."
+2021,Issuer,Annual unit cost chart reading,,"Approximate annual chart readings (CNY/t), Wynca 29–31k, Xingfa 23–25k. Issuer filing PDF page 38, printed p. 37. Visually read bands, unscored."
+2022,Issuer,Annual unit cost chart reading,,"Approximate annual chart readings (CNY/t), Wynca 38–40k, Xingfa 23–24k. Issuer filing PDF page 38, printed p. 37. Visually read bands, unscored."
