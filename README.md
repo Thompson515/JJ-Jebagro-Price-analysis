@@ -6,6 +6,8 @@ This guide connects each procurement question to its method, source files and de
 
 [Read the report · 验证报告](validation/historical-validation-summary.pdf)  /  [Open the Excel model · 计算工作簿](validation/historical-validation.xlsx)  /  [View the chart · 历史曲线](validation/historical-cost-and-offers.pdf)
 
+[Formulas · 各章公式](#ch01)  /  [Next steps · 后续工作](#roadmap)
+
 ## Research map · 研究路径与交付物
 
 | Procurement question | Method · 方法 | Outputs · 产出 |
@@ -18,6 +20,106 @@ This guide connects each procurement question to its method, source files and de
 | **06 · Quote review** — What changed between offers? | Match terms and suppliers, then separate input changes from FX effects. 统一询价条件，分别计算原料和汇率影响。 | [September–October review](reports/september-october-2026-quote-review.pdf) · [Comparison workbook](workbooks/september-october-2026-quote-bridge.xlsx) |
 | **07 · Market review** — How do monthly and quarterly moves differ? | Compare observation windows and check changes in output and orders. 对照月度拐点、季度均值和同期供需证据。 | [Quarterly report](https://github.com/Thompson515/JJ-Jebagro-Price-analysis/blob/181eb40f2d2c8ea1fa743fe236e4917b237bd29d/reports/glyphosate-2026Q1-vs-2025Q4-public-EN.pdf) · [中文复盘](https://github.com/Thompson515/JJ-Jebagro-Price-analysis/blob/181eb40f2d2c8ea1fa743fe236e4917b237bd29d/reports/quarterly-zh.md) · [Market balance](reports/glyphosate-public-market-balance.pdf) |
 | **08 · Forecast review** — What could a buyer have known? | Freeze the information cutoff and compare with the prior offer. 按当时可用信息复盘，和沿用上次报价的做法比较。 | [Research workbook](workbooks/cost-and-quote-research.xlsx) · [November review](reports/november-2026-forecast-vs-quotes.pdf) · [December review](reports/december-2026-week-one-estimate.pdf) |
+
+## Chapter formulas · 各章公式与下一步
+
+[01 Scope](#ch01) · [02 Evidence](#ch02) · [03 Cost](#ch03) · [04 Validation](#ch04) · [05 FOB](#ch05) · [06 Offers](#ch06) · [07 Attribution](#ch07) · [08 Forecast](#ch08) · [Roadmap](#roadmap)
+
+Use CNY/t for plant costs and USD/kg for FOB comparisons. Let `E` be CNY per USD and `ΔX = X(t) − X(t−1)`. Use the same product and window on both sides. 工厂端用元/吨，出口端用美元/公斤。E 表示每美元折合人民币，Δ 表示本期减上期。缺项留空，只有已确认的零费用才填 0。
+
+<a name="ch01"></a>
+### 01 · Scope / 产品与计量
+
+`USD/kg equivalent = CNY/t ÷ E ÷ 1,000`
+
+Converting currency and mass leaves the delivery basis unchanged. Record the route, grade, pack, lot, port, payment and delivery window on each quote.  
+**下一步**　为甘氨酸法草甘膦 95% 原药建立可比条件表。换算单位后仍需核实交货条件，原药生产成本不能直接当作 FOB 成本。
+
+<a name="ch02"></a>
+### 02 · Evidence / 月度报价
+
+`Q(t) = median over suppliers s [median of eligible offers for s in month t]`
+
+Take one median per supplier before combining suppliers. Next, record enquiry days, supplier count and the common-supplier change alongside Q.  
+**下一步**　保留原始询价日、厂家数及单位回填标记。另算两期都报价的厂商，检查样本变化是否影响中位数。
+
+<a name="ch03"></a>
+### 03 · Cost / 六项原料与校准
+
+`q(i) = annual input tonnes ÷ annual design output tonnes`  
+`B(t) = Σ q(i) × p(i,t)`  
+`K(gross) = industry gross cost at anchor − B(anchor)`  
+`A6(gross,t) = B(t) + K(gross)`
+
+The six inputs are glycine, yellow phosphorus, liquid chlorine, methanol, paraformaldehyde and triethylamine. See [coefficients and calibration](validation/validate.py). Freeze usage q and the calibration before testing later prices p.  
+**下一步**　每周更新甘氨酸、黄磷、液氯、甲醇、多聚甲醛、三乙胺的价格，保留来源和发布日期。固定校准差额吸收多种口径差异，不能当作实际制造费。
+
+<a name="ch04"></a>
+### 04 · Validation / 成本复算误差
+
+`error = A6 gross estimate − industry gross reference on the same date`  
+`MAE = mean(abs(error))` · `bias = mean(error)` · `coverage = count(abs(error) ≤ tolerance) ÷ matched dates`
+
+Positive errors mean the estimate runs high. Compare the six-input model, the two-input variants and the previous industry reference on the same dates. See [dated errors and estimates](validation/model-results.csv).  
+**下一步**　分开统计历史复算和当时可用数据。新增日期记录平均绝对误差、平均偏差、容差内比例及连续高估次数。验证对象是行业成本，工厂账本需单独核验。
+
+<a name="ch05"></a>
+### 05 · Net cost and FOB / 从生产成本到出口成本
+
+`K(net) = industry net cost at net anchor − B(net anchor)`  
+`N(proxy) = B + K(net)`  
+`N(itemised) = B + auxiliaries + conversion − realised net by-product credit`  
+`F = (N + incremental packing + inland freight + port charges + net tax) ÷ E ÷ 1,000`
+
+Choose one net cost N. With itemised evidence, replace the calibration term and deduct recovery once. [Net-cost checks](validation/net-cost-checks.csv) use a separate anchor.  
+**下一步**　收集同厂同月的副产品结算、制造费用和出口单据。只加入未计入的费用。未知项目留空，待资料齐全再计算可比 FOB 成本 F。
+
+<a name="ch06"></a>
+### 06 · Offers / 三条价格线与两种价差
+
+`Cost gap = Q − F` · `Market gap = Q − M`  
+`ΔQ = ΔF + Δ(M − F) + Δ(Q − M)`
+
+Track comparable FOB cost F, market reference M and supplier median Q. The identity separates cost, market spread and relative offer movements. A spread alone cannot establish profit or negotiable savings.  
+**下一步**　按月对齐港口、包装、吨位、账期、交期与汇率，绘制三条线。另列成交价和询价日。缺少同条件市场价时，保留空白并说明原因。查看[已有报价与市场记录](validation/data/published-offers-and-market.csv)。
+
+<a name="ch07"></a>
+### 07 · Attribution / 月度与季度涨跌复盘
+
+For a fixed basket B, use current and previous FX rates E1 and E0. The historical ten-input review and six-input cost model have different coverage.  
+`Input effect = (B1 − B0) ÷ E1 ÷ 1,000`  
+`FX effect = B0 × (1/E1 − 1/E0) ÷ 1,000`  
+`Unassigned = ΔQ − input effect − FX effect`  
+`Share = (input effect + FX effect) ÷ ΔQ`
+
+Recalculate each period. Show amounts only for a zero or near-zero move. For a full quarter average three comparable monthly levels before differencing. The share can be negative or exceed 100%. It is distinct from regression R².  
+**下一步**　每期先列金额，再列占比。季度先算三个月均值再做季间差。对同厂样本和替代原料价格做敏感性检验。剩余差额先留待核实。
+
+**Proposed test · 待检验**  
+`Δ(M − F) = a + bS × ΔS + bD × ΔD + bR × ΔR + residual`
+
+Build a dated event log for supply S (outages and restarts), demand D (exports and orders), and expectations R (coded public reports). Estimate coefficients only when coverage supports time-ordered tests. Keep freight, FX and inputs already in F out of the second step.  
+用公开检修与复产、出口与订单、多空观点作为候选指标，不依赖付费库存。先记录方向和日期，验证后再估算金额。保留残差，不按目标比例倒推权重。
+
+<a name="ch08"></a>
+### 08 · Forecast / 预测与采购风险
+
+`Baseline forecast = last comparable offer known at cutoff`  
+`Forecast MAE = mean(abs(forecast − next matched firm offer))`  
+`Exposure in CNY = lot tonnes × adverse CNY/t move`
+
+Freeze inputs before each prediction and score both methods on the same later offers. Exposure assumes full pass-through.  
+**下一步**　记录预测时点和后续可比实盘，滚动检验能否稳定优于沿用上次报价。缺少同条件实盘时暂停评分。
+
+<a name="roadmap"></a>
+## Roadmap · 后续工作与验收
+
+| Priority · 优先级 | Deliverable · 产出 | Evidence required · 验收条件 |
+|---|---|---|
+| 1 · Weekly / 每周 | Input and offer register · 原料与询价台账 | Dated sources and matched terms · 记录发布日期、询价日、厂家及条款，标记缺项 |
+| 2 · Monthly / 每月优先 | Three-series chart and spread table · 三线图与两张价差表 | Verified cost scope and matched FOB terms · 同口径下分别复算 Q−F、Q−M，单列实际成交 |
+| 3 · Monthly and quarterly / 月季复盘 | Price bridge and event log · 涨跌拆解与事件表 | Components plus residual reconcile to the observed move · 保留未解释额，核查样本和来源敏感性 |
+| 4 · Quarterly / 每季 | Validation and forecast scorecard · 验证与预测评分 | New dates, signed bias and baseline comparison · 新增样本独立评分，保留版本和修订原因 |
 
 ## How to read the workbooks · 工作簿阅读顺序
 
