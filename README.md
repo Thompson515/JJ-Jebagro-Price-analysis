@@ -8,6 +8,18 @@ This guide connects each procurement question to its method, source files and de
 
 [Formulas · 各章公式](#ch01)  /  [Next steps · 后续工作](#roadmap)
 
+## [成本红线、历史报价与备货判断 · Proposed methods](docs/glyphosate-procurement-method-zh.md)
+
+**16 Dec 2026 · 仅研究设计 / Research design only**　保留当前 A6、历史评分和工作簿。以下是下一轮研究问题，尚未选年、重估系数或发布备货建议。
+
+| Buyer question · 采购问题 | Proposed check · 如何判断 |
+|---|---|
+| [01 · Why might cost run high? · 红线偏高](docs/glyphosate-procurement-method-zh.md#cost) | Distinguish usage, purchase timing, self-supply and recovery. 先查原料自给、采购时点和副产品抵扣，再用独立耗用证据调整单耗。允许报价低于成本。 |
+| [02 · Which year? · 年度双线](docs/glyphosate-procurement-method-zh.md#year) | Rank years by eligible distinct offers. 按去重后的可比报价数选一年，叠加同日成本与区间。报价和成交分列，缺月断线。 |
+| [03 · What moved? · 涨跌拆解](docs/glyphosate-procurement-method-zh.md#bridge) | Separate cost, market spread and supplier spread. 逐期计算金额。一次未解释的差额不能直接归类为随机噪声。 |
+| [04 · Does an event matter? · 事件权重](docs/glyphosate-procurement-method-zh.md#events) | Compare event windows with similar periods. 先查上涨频率比平时多几个百分点，再看每公斤变动及持续时间。 |
+| [05 · Does stocking pay? · 提前买是否省钱](docs/glyphosate-procurement-method-zh.md#stock) | Test buying now, in stages and on schedule. 按同一用货需求比较总支出、资金占用和缺货损失。 |
+
 ## Research map · 研究路径与交付物
 
 | Procurement question | Method · 方法 | Outputs · 产出 |
@@ -95,7 +107,7 @@ For a fixed basket B, use current and previous FX rates E1 and E0. The historica
 Recalculate each period. Show amounts only for a zero or near-zero move. For a full quarter average three comparable monthly levels before differencing. The share can be negative or exceed 100%. It is distinct from regression R².  
 **下一步**　每期先列金额，再列占比。季度先算三个月均值再做季间差。对同厂样本和替代原料价格做敏感性检验。剩余差额先留待核实。
 
-**Proposed test · 待检验**  
+**Proposed test · 待检验**　[读懂权重与事件窗口](docs/glyphosate-procurement-method-zh.md#events)  
 `Δ(M − F) = a + bS × ΔS + bD × ΔD + bR × ΔR + residual`
 
 Build a dated event log for supply S (outages and restarts), demand D (exports and orders), and expectations R (coded public reports). Estimate coefficients only when coverage supports time-ordered tests. Keep freight, FX and inputs already in F out of the second step.  
@@ -114,12 +126,21 @@ Freeze inputs before each prediction and score both methods on the same later of
 <a name="roadmap"></a>
 ## Roadmap · 后续工作与验收
 
+[研究顺序与证据不足时的处理 · Study sequence and evidence limits](docs/glyphosate-procurement-method-zh.md#order) · 先做同口径年度双线，补齐独立市场价后再做三线图。Use the same-year offer and cost comparison first. Add the market series when matched evidence is available.
+
 | Priority · 优先级 | Deliverable · 产出 | Evidence required · 验收条件 |
 |---|---|---|
 | 1 · Weekly / 每周 | Input and offer register · 原料与询价台账 | Dated sources and matched terms · 记录发布日期、询价日、厂家及条款，标记缺项 |
 | 2 · Monthly / 每月优先 | Three-series chart and spread table · 三线图与两张价差表 | Verified cost scope and matched FOB terms · 同口径下分别复算 Q−F、Q−M，单列实际成交 |
 | 3 · Monthly and quarterly / 月季复盘 | Price bridge and event log · 涨跌拆解与事件表 | Components plus residual reconcile to the observed move · 保留未解释额，核查样本和来源敏感性 |
 | 4 · Quarterly / 每季 | Validation and forecast scorecard · 验证与预测评分 | New dates, signed bias and baseline comparison · 新增样本独立评分，保留版本和修订原因 |
+
+## 09 · Inventory decision test / 总部备货情景（拟议）
+
+`Net savings from buying early = total cost on normal schedule − total cost with early purchases`
+
+Hold required quantity and use dates constant. Include incremental financing, storage, insurance, losses, shortage costs and closing stock value once. Compare with staged purchases using information available on each decision date.  
+**下一步**　区分确定需求和额外备货。按 1、3、6 个月复核实际可执行价格。没有费用证据时仅列盈亏平衡点，缺少交易凭证时标为报价模拟。
 
 ## How to read the workbooks · 工作簿阅读顺序
 
